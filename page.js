@@ -21,7 +21,7 @@ $$('#navLinks a').forEach(a => a.addEventListener('click', () => { burger.setAtt
 const CH = '!<>-_\\/[]{}—=+*^?#01';
 function scramble(el, delay = 0) {
   const target = el.dataset.final.trim();
-  if (reduce) return;
+  /* runs even with "Reduce Motion": it only swaps letters, nothing moves */
   const run = el._run = (el._run || 0) + 1;
   const len = target.length, start = performance.now() + delay, dur = 1100, node = el.firstChild;
   (function tick(now) {
