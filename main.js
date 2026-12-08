@@ -148,6 +148,4 @@ $('#mdClose').addEventListener('click', closeDlg);
 $('.mdialog__backdrop', md).addEventListener('click', closeDlg);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeDlg(); });
 
-/* ---------- subscribe (demo) ---------- */
-$('#subForm').addEventListener('submit', e => { e.preventDefault(); $('#subOk').hidden = false; e.target.reset(); });
 })();
