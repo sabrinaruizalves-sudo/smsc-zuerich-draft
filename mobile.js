@@ -50,7 +50,7 @@ tAdd($$('.card'), .08);
 tAdd($$('.team-card'), .06);
 
 /* ---------- text scramble on touch: tap a headline to replay it; it also replays when scrolled back into view ---------- */
-if (window.__scramble && !reduce) {
+if (window.__scramble) {
   const scr = $$('[data-scramble],[data-scramble-delay]');
   scr.forEach(el => el.addEventListener('click', () => window.__scramble(el)));
   if ('IntersectionObserver' in window) {

@@ -23,7 +23,7 @@ function scramble(el, delay = 0) {
   const final = el.dataset.final || (el.dataset.final = el.firstChild.textContent);
   const small = el.querySelector('small');
   const target = final.trim();
-  if (reduce) return;
+  /* runs even with "Reduce Motion": it only swaps letters, nothing moves */
   const run = el._run = (el._run || 0) + 1;
   const len = target.length, start = performance.now() + delay, dur = 1100;
   const node = el.firstChild;
