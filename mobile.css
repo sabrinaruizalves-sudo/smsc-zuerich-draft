@@ -131,3 +131,6 @@ html.is-touch .footer nav a{padding:.2rem 0}
   html.is-touch .domain__img img{transform:scale(1.16)}
   html.is-touch .t-reveal{opacity:1;transform:none}
 }
+
+/* tap-to-scramble headlines */
+html.is-touch [data-scramble],html.is-touch [data-scramble-delay]{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}

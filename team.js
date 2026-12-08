@@ -16,7 +16,7 @@ const TEAM = [
   { name: 'Firstname Lastname', role: 'Sponsoring',          bio: 'Short introduction: studies, what drives this person and what they are responsible for at SMSC Zürich 2027.', tags: ['Medicine, Year 5', 'Partners'] },
   { name: 'Firstname Lastname', role: 'Finance',             bio: 'Short introduction: studies, what drives this person and what they are responsible for at SMSC Zürich 2027.', tags: ['Medicine, Year 4', 'Budget'] },
   { name: 'Firstname Lastname', role: 'Communication',       bio: 'Short introduction: studies, what drives this person and what they are responsible for at SMSC Zürich 2027.', tags: ['Medicine, Year 3', 'Social media'] },
-  { name: 'xys', role: 'Marketing',        bio: 'I am responsible for shaping the organisation’s visual identity and digital presence. From developing our corporate identity and social media strategy to designing and coding our website, I enjoy bringing creative ideas to life and making sure our work has a consistent voice and look. I also manage our Instagram account and coordinate with other faculties to strengthen collaboration and communication across the organisation. \n\ Outside of medicine and marketing, I enjoy music, particularly singing opera and metal and playing the violin, as well as graphic design, creative projects and exploring new technologies. I also love travelling and practising martial arts.', tags: ['Medicine, Year 2', 'Marketing Strategy'], img: 'assets/img/test.jpg'
+  { name: 'xys', role: 'Marketing',        bio: 'I am responsible for shaping the organisation’s visual identity and digital presence. From developing our corporate identity and social media strategy to designing and coding our website, I enjoy bringing creative ideas to life and making sure our work has a consistent voice and look. I also manage our Instagram account and coordinate with other faculties to strengthen collaboration and communication across the organisation.\n\nOutside of medicine and marketing, I enjoy music, particularly singing opera and metal and playing the violin, as well as graphic design, creative projects and exploring new technologies. I also love travelling and practising martial arts.', tags: ['Medicine, Year 2', 'Marketing Strategy'], img: 'assets/img/test.jpeg' },
   { name: 'Firstname Lastname', role: 'Logistics',           bio: 'Short introduction: studies, what drives this person and what they are responsible for at SMSC Zürich 2027.', tags: ['Medicine, Year 3', 'Venue & volunteers'] },
 ];
 /* Placeholder portraits: p1.jpg (4 thermal figures). Each card crops in on a different figure so the grid is not 12x the same picture.
@@ -52,7 +52,7 @@ const loadImg = src => new Promise(res => { mdImg.onload = mdImg.onerror = () =>
 function stopAnim() { if (anim) { anim.onfinish = null; anim = null; } if (panel.getAnimations) panel.getAnimations().forEach(a => a.cancel()); }
 function fill_(m, i) {
   $('#mdKicker').textContent = `${pad2(i)} — ${m.role.toUpperCase()}`;
-  $('#mdTitle').textContent = m.name; $('#mdText').textContent = m.bio;
+  $('#mdTitle').textContent = m.name; $('#mdText').textContent = m.bio; $('#mdText').style.whiteSpace = 'pre-line';
   $('#mdList').innerHTML = (m.tags || []).map(x => `<li>${esc(x)}</li>`).join('');
   mdImg.alt = '';
 }

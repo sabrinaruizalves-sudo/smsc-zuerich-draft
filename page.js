@@ -22,8 +22,10 @@ const CH = '!<>-_\\/[]{}—=+*^?#01';
 function scramble(el, delay = 0) {
   const target = el.dataset.final.trim();
   if (reduce) return;
+  const run = el._run = (el._run || 0) + 1;
   const len = target.length, start = performance.now() + delay, dur = 1100, node = el.firstChild;
   (function tick(now) {
+    if (el._run !== run) return;   /* a newer run (e.g. a tap on mobile) took over */
     const t = Math.max(0, Math.min(1, (now - start) / dur));
     let out = '';
     for (let i = 0; i < len; i++) { const c = target[i]; out += c === ' ' ? ' ' : (i / len < t ? c : CH[(Math.random() * CH.length) | 0]); }
@@ -39,6 +41,8 @@ if ('IntersectionObserver' in window) {
   }), { threshold: .4 });
   scrEls.forEach(el => io.observe(el));
 }
+
+window.__scramble = scramble;   /* used by mobile.js (tap to replay) */
 
 /* reveal */
 if ('IntersectionObserver' in window) {

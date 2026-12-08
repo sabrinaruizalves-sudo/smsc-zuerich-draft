@@ -49,6 +49,20 @@ tAdd($$('.sponsors h2, .subscribe > *, .footer__top > *'));
 tAdd($$('.card'), .08);
 tAdd($$('.team-card'), .06);
 
+/* ---------- text scramble on touch: tap a headline to replay it; it also replays when scrolled back into view ---------- */
+if (window.__scramble && !reduce) {
+  const scr = $$('[data-scramble],[data-scramble-delay]');
+  scr.forEach(el => el.addEventListener('click', () => window.__scramble(el)));
+  if ('IntersectionObserver' in window) {
+    const wasIn = new WeakSet(), left = new WeakSet();
+    const sio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { if (left.has(e.target)) { left.delete(e.target); window.__scramble(e.target); } wasIn.add(e.target); }
+      else if (wasIn.has(e.target)) left.add(e.target);
+    }), { threshold: .4 });
+    scr.forEach(el => sio.observe(el));
+  }
+}
+
 /* ---------- label chips on domain images (replaces the desktop cursor label) ---------- */
 $$('.domain').forEach(d => { const im = $('.domain__img', d); if (im && d.dataset.fig) im.dataset.label = d.dataset.fig; });
 
@@ -87,6 +101,7 @@ $$('.slider').forEach(sl => {
   /* give every figure an explicit pixel width from the image's aspect ratio */
   const sizeFigures = () => {
     orig.forEach(fig => {
+      if (fig.tagName !== 'FIGURE') return;   /* sponsor logos keep their fixed CSS width */
       const im = $('img', fig); if (!im) return;
       if (im.naturalWidth && im.naturalHeight) fig.style.width = Math.round(fig.offsetHeight * im.naturalWidth / im.naturalHeight) + 'px';
     });
