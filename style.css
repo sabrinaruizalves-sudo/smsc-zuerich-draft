@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sponsor img{display:block;flex:1 1 auto;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
 
 /* subscribe */
-.subscribe{margin:0 var(--pad) clamp(60px,8vw,110px);padding:clamp(28px,5vw,72px) clamp(16px,4vw,64px);border-radius:32px;background:var(--indigo);color:var(--snow);display:flex;flex-direction:column;align-items:center;text-align:center}
+.subscribe{margin:0 var(--pad) clamp(60px,8vw,110px);padding:clamp(28px,5vw,72px) clamp(16px,4vw,64px);border-radius:32px;background:var(--indigo);color:var(--snow);display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,28vw,440px);gap:clamp(1rem,3vw,3rem);align-items:center;overflow:hidden}
 .subscribe .eyebrow{color:var(--chartreuse)}
 .subscribe p:not(.mono){margin-top:1rem;font-family:var(--serif);font-size:1.2rem;opacity:.85}
 .subscribe__form{display:flex;flex-wrap:wrap;gap:.75rem}
@@ -180,8 +180,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 /* Sender.net form container */
-.subscribe__sender{min-width:0;width:100%;max-width:1000px}
-.subscribe .eyebrow{margin-bottom:1rem;align-self:flex-start;text-align:left}
+.subscribe__main,.subscribe__sender{min-width:0;width:100%}
+.subscribe .eyebrow{margin-bottom:1rem}
 /* Sender.net renders its own fixed-width, left-aligned box: stretch it to our container and centre it */
 .subscribe__sender .sender-form-field{width:100%;text-align:left}
 .subscribe__sender .sender-form-field > div,
@@ -189,3 +189,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .subscribe__sender .sender-form-field > div > div,
 .subscribe__sender .sender-form-field > div > form,
 .subscribe__sender .sender-form-field iframe{width:100% !important;max-width:100% !important;margin-left:auto !important;margin-right:auto !important}
+
+/* floating astronaut (weightless drift), only where there is room next to the form */
+.subscribe__astro{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.subscribe__astro img{width:100%;height:auto;max-height:520px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(35,2,46,.55));animation:astro-float 9s ease-in-out infinite;will-change:transform}
+@keyframes astro-float{
+  0%{transform:translate3d(0,-14px,0) rotate(-5deg)}
+  25%{transform:translate3d(6px,6px,0) rotate(-1deg)}
+  50%{transform:translate3d(0,18px,0) rotate(3deg)}
+  75%{transform:translate3d(-6px,2px,0) rotate(-1deg)}
+  100%{transform:translate3d(0,-14px,0) rotate(-5deg)}
+}
+@media (prefers-reduced-motion:reduce){.subscribe__astro img{animation:none}}
+@media (max-width:899px){.subscribe{grid-template-columns:1fr}.subscribe__astro{display:none}}
