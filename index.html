@@ -7,10 +7,32 @@
 <title>Medicine at its Limits — SMSC Zürich 2027</title>
 <meta name="description" content="Student medical conference by students, for students. 9–11 April 2027 in Zürich. Deep Space, Deep Sea, High Altitude, Emergency Medicine.">
 <meta name="theme-color" content="#23022E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preload" href="assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Gambetta-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mobile.css">
+<!-- Sender.net newsletter (form dNkQy6) -->
+<script>
+  (function (s, e, n, d, er) {
+    s['Sender'] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments)
+    }, s[er].l = 1 * new Date();
+    s[er].on = function(event, callback) {
+      s[er].listeners = s[er].listeners || {};
+      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+    };
+    var a = e.createElement(n),
+        m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+  sender('ad2f8441bc6645')
+</script>
 </head>
 <body>
 
@@ -159,8 +181,12 @@
   <h2>Thank you to our sponsors</h2>
   <div class="slider slider--sponsors" data-speed="40" data-hover-speed="40">
     <div class="slider__track">
-      <span class="sponsor">[LOGO]</span><span class="sponsor">[LOGO]</span><span class="sponsor">[LOGO]</span>
-      <span class="sponsor">[LOGO]</span><span class="sponsor">[LOGO]</span><span class="sponsor">[LOGO]</span>
+      <span class="sponsor"><img src="assets/img/sponsors/SAMW_Logo_CMYK_Positiv.webp" alt="SAMW – Swiss Academy of Medical Sciences" loading="eager" decoding="async"></span>
+      <span class="sponsor"><img src="assets/img/sponsors/logo_fmh@2x.png" alt="FMH – Swiss Medical Association" loading="eager" decoding="async"></span>
+      <span class="sponsor"><img src="assets/img/sponsors/vsao-asmac.png" alt="VSAO / ASMAC" loading="eager" decoding="async"></span>
+      <span class="sponsor"><img src="assets/img/sponsors/medicus_original.svg" alt="medicus" loading="eager" decoding="async"></span>
+      <span class="sponsor"><img src="assets/img/sponsors/mediservice.svg" alt="mediservice vsao-asmac" loading="eager" decoding="async"></span>
+      <span class="sponsor"><img src="assets/img/sponsors/smpg_smpa.png" alt="SMPG / SMPA" loading="eager" decoding="async"></span>
     </div>
   </div>
 </section>
@@ -172,12 +198,9 @@
     <h2>Be first at the edge.</h2>
     <p>Registration, speaker reveals and early-bird news, straight to your inbox.</p>
   </div>
-  <form class="subscribe__form" id="subForm">
-    <label class="sr" for="email">Email</label>
-    <input id="email" type="email" required placeholder="you@uzh.ch">
-    <button class="btn" type="submit">Subscribe <span>↗</span></button>
-    <p class="mono subscribe__ok" id="subOk" hidden>THANKS — YOU'RE ON THE LIST.</p>
-  </form>
+  <div class="subscribe__sender">
+    <div style="text-align: left" class="sender-form-field" data-sender-form-id="dNkQy6"></div>
+  </div>
 </section>
 </main>
 

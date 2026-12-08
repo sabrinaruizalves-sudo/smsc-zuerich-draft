@@ -24,9 +24,11 @@ function scramble(el, delay = 0) {
   const small = el.querySelector('small');
   const target = final.trim();
   if (reduce) return;
+  const run = el._run = (el._run || 0) + 1;
   const len = target.length, start = performance.now() + delay, dur = 1100;
   const node = el.firstChild;
   (function tick(now) {
+    if (el._run !== run) return;   /* a newer run (e.g. a tap on mobile) took over */
     const t = Math.max(0, Math.min(1, (now - start) / dur));
     let out = '';
     for (let i = 0; i < len; i++) {
@@ -47,6 +49,8 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   scramble(e.target, d);
 }), { threshold: .4 });
 scrEls.forEach(el => io.observe(el));
+
+window.__scramble = scramble;   /* used by mobile.js (tap to replay) */
 
 /* reveal */
 const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .15 });
@@ -144,6 +148,4 @@ $('#mdClose').addEventListener('click', closeDlg);
 $('.mdialog__backdrop', md).addEventListener('click', closeDlg);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeDlg(); });
 
-/* ---------- subscribe (demo) ---------- */
-$('#subForm').addEventListener('submit', e => { e.preventDefault(); $('#subOk').hidden = false; e.target.reset(); });
 })();
