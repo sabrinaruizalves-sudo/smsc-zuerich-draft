@@ -182,3 +182,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* Sender.net form container */
 .subscribe__sender{min-width:0;width:100%;max-width:1000px}
 .subscribe .eyebrow{margin-bottom:1rem}
+/* Sender.net renders its own fixed-width, left-aligned box: stretch it to our container and centre it */
+.subscribe__sender .sender-form-field{width:100%;text-align:left}
+.subscribe__sender .sender-form-field > div,
+.subscribe__sender .sender-form-field > form,
+.subscribe__sender .sender-form-field > div > div,
+.subscribe__sender .sender-form-field > div > form,
+.subscribe__sender .sender-form-field iframe{width:100% !important;max-width:100% !important;margin-left:auto !important;margin-right:auto !important}
