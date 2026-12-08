@@ -181,7 +181,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Sender.net form container */
 .subscribe__sender{min-width:0;width:100%;max-width:1000px}
-.subscribe .eyebrow{margin-bottom:1rem}
+.subscribe .eyebrow{margin-bottom:1rem;align-self:flex-start;text-align:left}
 /* Sender.net renders its own fixed-width, left-aligned box: stretch it to our container and centre it */
 .subscribe__sender .sender-form-field{width:100%;text-align:left}
 .subscribe__sender .sender-form-field > div,
